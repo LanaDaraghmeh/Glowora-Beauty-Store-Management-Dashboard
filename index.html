@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Glowora | Beauty Store Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+
+            <div>
+                <h1>Glowora</h1>
+                <span>Beauty Store</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#products" class="nav-link">
+                <span>✦</span>
+                Products
+            </a>
+
+            <a href="#categories" class="nav-link">
+                <span>◈</span>
+                Categories
+            </a>
+
+            <a href="#journal" class="nav-link">
+                <span>✎</span>
+                Beauty Journal
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>✧</span>
+            <p>Beauty managed<br>beautifully.</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                <span>✦</span>
+                Glowora
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="clock">
+                    <span>◷</span>
+
+                    <div>
+                        <strong id="clock">00:00:00</strong>
+                        <small id="date">Loading...</small>
+                    </div>
+                </div>
+
+                <button id="themeBtn" class="theme-btn" type="button">
+                    ☾
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <section id="dashboard" class="section dashboard">
+
+            <div class="welcome">
+
+                <div>
+                    <span class="label">BEAUTY STORE MANAGEMENT</span>
+
+                    <h2>
+                        Welcome to <span>Glowora.</span>
+                    </h2>
+
+                    <p>
+                        Keep your beauty inventory organized, updated and under control.
+                    </p>
+                </div>
+
+                <a href="#add-product" class="btn primary">
+                    <span>+</span>
+                    Add Product
+                </a>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">✦</div>
+
+                    <div>
+                        <span>Total Products</span>
+                        <strong id="totalProducts">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">♡</div>
+
+                    <div>
+                        <span>Total Stock</span>
+                        <strong id="totalStock">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon gold">$</div>
+
+                    <div>
+                        <span>Inventory Value</span>
+                        <strong id="inventoryValue">$0.00</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-icon red">!</div>
+
+                    <div>
+                        <span>Low Stock</span>
+                        <strong id="lowStockCount">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="card inventory-card">
+
+                    <div class="card-title">
+                        <div>
+                            <span class="label">OVERVIEW</span>
+                            <h3>Inventory Overview</h3>
+                        </div>
+
+                        <span class="card-symbol">↗</span>
+                    </div>
+
+                    <div class="inventory-value">
+                        <strong id="dashboardValue">$0.00</strong>
+                        <span>Current inventory value</span>
+                    </div>
+
+                    <div class="chart" id="miniChart">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+
+                <div class="card alert-box">
+
+                    <div class="card-title">
+                        <div>
+                            <span class="label">ATTENTION</span>
+                            <h3>Low Stock</h3>
+                        </div>
+
+                        <span class="alert-icon">!</span>
+                    </div>
+
+                    <div id="lowStockList" class="alert-list">
+                        <p class="empty">No low stock products.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="card alert-box">
+
+                    <div class="card-title">
+                        <div>
+                            <span class="label">STAY AHEAD</span>
+                            <h3>Expiry Alerts</h3>
+                        </div>
+
+                        <span class="alert-icon">!</span>
+                    </div>
+
+                    <div id="expiryList" class="alert-list">
+                        <p class="empty">No upcoming expiry dates.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="products" class="section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="label">YOUR INVENTORY</span>
+                    <h2>Beauty Products</h2>
+                    <p>Manage every product in your store.</p>
+                </div>
+
+                <button id="deleteAll" class="btn danger" type="button">
+                    Delete All (<span id="deleteCount">0</span>)
+                </button>
+
+            </div>
+
+
+            <div class="filters">
+
+                <div class="search">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search product, brand or category..."
+                    >
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Makeup">Makeup</option>
+                    <option value="Skincare">Skincare</option>
+                    <option value="Hair Care">Hair Care</option>
+                    <option value="Fragrance">Fragrance</option>
+                    <option value="Body Care">Body Care</option>
+                </select>
+
+                <select id="stockFilter">
+                    <option value="all">All Stock</option>
+                    <option value="available">In Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Expiry</th>
+                            <th>Favorite</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbody"></tbody>
+
+                </table>
+
+                <div id="emptyProducts" class="table-empty">
+                    <span>✦</span>
+                    <h3>No products yet</h3>
+                    <p>Add your first beauty product to start managing your inventory.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="add-product" class="section add-section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="label">NEW PRODUCT</span>
+                    <h2>Add Beauty Product</h2>
+                    <p>Add a new item to your inventory.</p>
+                </div>
+
+                <span class="section-icon">✧</span>
+
+            </div>
+
+
+            <form id="productForm" class="product-form">
+
+                <div class="field">
+                    <label for="title">Product Name</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Rose Glow Serum"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="brand">Brand</label>
+
+                    <input
+                        type="text"
+                        id="brand"
+                        placeholder="e.g. Glow Beauty"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Makeup">Makeup</option>
+                        <option value="Skincare">Skincare</option>
+                        <option value="Hair Care">Hair Care</option>
+                        <option value="Fragrance">Fragrance</option>
+                        <option value="Body Care">Body Care</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="price">Price</label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="taxes">Taxes</label>
+
+                    <input
+                        type="number"
+                        id="taxes"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="ads">Ads Cost</label>
+
+                    <input
+                        type="number"
+                        id="ads"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="discount">Discount</label>
+
+                    <input
+                        type="number"
+                        id="discount"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="count">Quantity</label>
+
+                    <input
+                        type="number"
+                        id="count"
+                        placeholder="0"
+                        min="0"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="expiry">Expiry Date</label>
+
+                    <input
+                        type="date"
+                        id="expiry"
+                    >
+                </div>
+
+
+                <div class="total-preview">
+
+                    <span>Total Product Value</span>
+
+                    <strong id="total">$0.00</strong>
+
+                </div>
+
+
+                <button id="submit" class="btn primary submit-btn" type="submit">
+                    <span>+</span>
+                    Add Product
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section id="categories" class="section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="label">EXPLORE</span>
+                    <h2>Beauty Categories</h2>
+                    <p>Browse your products by category.</p>
+                </div>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="Makeup">
+                    <span>💄</span>
+                    <strong>Makeup</strong>
+                    <small><b data-category-count="Makeup">0</b> products</small>
+                </button>
+
+                <button class="category-card" data-category="Skincare">
+                    <span>🧴</span>
+                    <strong>Skincare</strong>
+                    <small><b data-category-count="Skincare">0</b> products</small>
+                </button>
+
+                <button class="category-card" data-category="Hair Care">
+                    <span>🎀</span>
+                    <strong>Hair Care</strong>
+                    <small><b data-category-count="Hair Care">0</b> products</small>
+                </button>
+
+                <button class="category-card" data-category="Fragrance">
+                    <span>🌸</span>
+                    <strong>Fragrance</strong>
+                    <small><b data-category-count="Fragrance">0</b> products</small>
+                </button>
+
+                <button class="category-card" data-category="Body Care">
+                    <span>🛁</span>
+                    <strong>Body Care</strong>
+                    <small><b data-category-count="Body Care">0</b> products</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section id="journal" class="section journal-section">
+
+            <div class="journal">
+
+                <div class="journal-content">
+
+                    <span class="label">YOUR PRIVATE SPACE</span>
+
+                    <h2>Beauty Journal</h2>
+
+                    <p>
+                        Save reminders, ideas and notes about your beauty store.
+                    </p>
+
+                </div>
+
+                <textarea
+                    id="notes"
+                    placeholder="Write your notes here..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <div>
+                <strong>✦ Glowora</strong>
+                <span>Beauty Store Management</span>
+            </div>
+
+            <p>Beauty managed beautifully.</p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
